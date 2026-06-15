@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ColorSpark ✨ — Where Imagination Colors the World!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --red:#FF6B6B;--orange:#FF9F43;--yellow:#FFD93D;
+  --green:#6BCB77;--blue:#45B7D1;--purple:#C77DFF;--pink:#FF8FAB;
+  --dark:#1A1240;--text:#3D3560;--bg:#FFFEF5;
+  --ease-bounce:cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out:cubic-bezier(0.4,0,0.2,1);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.5;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#f0e8ff}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--purple),var(--pink));border-radius:4px}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:68px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,254,245,0.94);
+  backdrop-filter:blur(18px);
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--red),var(--orange),var(--yellow),var(--green),var(--blue),var(--purple),var(--pink)) 1;
+  box-shadow:0 4px 24px rgba(0,0,0,0.07);
+  transition:all .3s;
+}
+.nav.scrolled{box-shadow:0 6px 30px rgba(0,0,0,0.12)}
+
+.nav-logo{
+  font-family:'Fredoka One',cursive;font-size:1.75rem;
+  background:linear-gradient(135deg,var(--red),var(--orange),var(--yellow));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  cursor:pointer;user-select:none;
+  transition:transform .2s;
+}
+.nav-logo:hover{transform:scale(1.05)}
+
+.nav-links{display:flex;gap:0.25rem;list-style:none}
+.nav-links a{
+  font-weight:800;font-size:0.9rem;color:var(--text);
+  text-decoration:none;padding:7px 16px;border-radius:22px;
+  transition:all .2s var(--ease-bounce);
+}
+.nav-links a:hover{background:var(--yellow);color:#333;transform:scale(1.06) translateY(-1px)}
+
+.nav-right{display:flex;align-items:center;gap:.75rem}
+
+.nav-cart{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:#fff;border:none;padding:9px 20px;border-radius:25px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;
+  cursor:pointer;transition:all .25s var(--ease-bounce);
+  box-shadow:0 4px 16px rgba(199,125,255,.4);
+  display:flex;align-items:center;gap:.4rem;
+}
+.nav-cart:hover{transform:scale(1.07) translateY(-2px);box-shadow:0 8px 24px rgba(199,125,255,.5)}
+
+.cart-badge{
+  background:#fff;color:var(--purple);
+  font-size:.7rem;font-weight:900;
+  width:20px;height:20px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .3s var(--ease-bounce);
+}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamburger span{width:26px;height:3px;background:var(--text);border-radius:3px;transition:all .3s}
+
+/* ── MOBILE MENU ── */
+.mobile-nav{
+  display:none;position:fixed;
+  top:68px;left:0;right:0;
+  background:rgba(255,254,245,.97);backdrop-filter:blur(20px);
+  padding:1.5rem 5%;z-index:999;
+  flex-direction:column;gap:.5rem;
+  box-shadow:0 12px 40px rgba(0,0,0,.1);
+  transform:translateY(-10px);opacity:0;
+  transition:all .3s var(--ease-out);
+  pointer-events:none;
+}
+.mobile-nav.open{display:flex;transform:translateY(0);opacity:1;pointer-events:all}
+.mobile-nav a{
+  font-size:1.1rem;font-weight:800;color:var(--text);
+  text-decoration:none;padding:13px 20px;border-radius:16px;
+  transition:all .2s;
+}
+.mobile-nav a:hover{background:var(--yellow);color:#333}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding-top:68px;
+  position:relative;display:flex;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+  background:linear-gradient(135deg,#FFF9E6 0%,#FFE8F5 35%,#E8F4FF 65%,#F0FFF0 100%);
+  background-size:400% 400%;
+  animation:heroGrad 18s ease infinite;
+}
+
+@keyframes heroGrad{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.hero-orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{
+  position:absolute;border-radius:50%;
+  filter:blur(60px);opacity:.18;
+  animation:orbFloat linear infinite;
+}
+
+@keyframes orbFloat{
+  0%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-40px) scale(1.08)}
+  100%{transform:translateY(0) scale(1)}
+}
+
+/* floating elements */
+.floater{
+  position:absolute;pointer-events:none;user-select:none;
+  animation:drift ease-in-out infinite;
+  will-change:transform;
+}
+
+@keyframes drift{
+  0%{transform:translateY(0) rotate(0deg)}
+  25%{transform:translateY(-22px) rotate(6deg)}
+  50%{transform:translateY(-12px) rotate(-4deg)}
+  75%{transform:translateY(-28px) rotate(3deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+
+@keyframes driftB{
+  0%{transform:translateY(0) translateX(0) rotate(0deg)}
+  33%{transform:translateY(-18px) translateX(8px) rotate(8deg)}
+  66%{transform:translateY(-8px) translateX(-6px) rotate(-6deg)}
+  100%{transform:translateY(0) translateX(0) rotate(0deg)}
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes spinRev{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(-360deg)}
+}
+
+.hero-content{
+  position:relative;z-index:10;
+  text-align:center;max-width:720px;padding:2rem 1.5rem;
+}
+
+.hero-pill{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;font-size:.8rem;font-weight:900;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:8px 22px;border-radius:22px;
+  margin-bottom:1.5rem;
+  box-shadow:0 4px 20px rgba(199,125,255,.4);
+  animation:bounceIn .8s var(--ease-bounce) both;
+}
+
+.hero-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(3.2rem,9vw,6.5rem);
+  line-height:1.0;margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--red) 0%,var(--orange) 22%,var(--yellow) 44%,var(--green) 66%,var(--blue) 88%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:bounceIn .8s var(--ease-bounce) .1s both;
+}
+
+.hero-sub{
+  font-size:clamp(.95rem,2.5vw,1.2rem);color:#666;
+  font-weight:700;margin-bottom:2.5rem;line-height:1.7;
+  animation:fadeUp .7s var(--ease-out) .3s both;
+}
+
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .7s var(--ease-out) .4s both;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--red),var(--orange));
+  color:#fff;border:none;padding:15px 36px;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:900;
+  cursor:pointer;box-shadow:0 8px 28px rgba(255,107,107,.45);
+  transition:all .3s var(--ease-bounce);text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 16px 40px rgba(255,107,107,.5)}
+
+.btn-secondary{
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:#fff;border:none;padding:15px 36px;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:900;
+  cursor:pointer;box-shadow:0 8px 28px rgba(69,183,209,.4);
+  transition:all .3s var(--ease-bounce);text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-secondary:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 16px 40px rgba(69,183,209,.5)}
+
+/* wave SVG divider */
+.wave-wrap{line-height:0;overflow:hidden;margin-top:-2px}
+.wave-wrap svg{display:block;width:100%}
+
+/* ── STATS ── */
+.stats{
+  background:#fff;padding:36px 5%;
+  display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;
+  box-shadow:0 4px 24px rgba(0,0,0,.05);
+}
+.stat-item{text-align:center;min-width:100px}
+.stat-num{
+  font-family:'Fredoka One',cursive;font-size:2.6rem;
+  background:linear-gradient(135deg,var(--red),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.stat-label{font-size:.78rem;color:#999;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}
+
+/* ── SECTIONS SHARED ── */
+.section{padding:80px 5%}
+
+.s-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2rem,5vw,3.2rem);
+  text-align:center;margin-bottom:.5rem;
+  color:var(--dark);
+}
+.s-title.rainbow{
+  background:linear-gradient(135deg,var(--red),var(--orange),var(--yellow),var(--green),var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.s-sub{text-align:center;font-size:1rem;color:#999;font-weight:700;margin-bottom:3rem}
+
+/* ── SCROLL REVEAL ── */
+.reveal{
+  opacity:0;transform:translateY(32px);
+  transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);
+}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ── COLOR WORLD ── */
+.color-world{padding:80px 5%;background:linear-gradient(180deg,#fff 0%,#f5f0ff 100%)}
+
+.world-frame{
+  max-width:1100px;margin:0 auto;
+  border-radius:32px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(90,40,180,.2);
+  position:relative;height:420px;cursor:ew-resize;
+  user-select:none;
+}
+
+/* colorful side (always visible behind) */
+.world-color{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#87CEEB 0%,#98FB98 40%,#FFD93D 70%,#FF8FAB 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.world-scene{font-size:clamp(2.5rem,6vw,4.5rem);display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;align-items:center;padding:2rem}
+
+/* gray side (overlaid, clipped) */
+.world-gray{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#b5b5b5 0%,#888 40%,#aaa 70%,#999 100%);
+  display:flex;align-items:center;justify-content:center;
+  clip-path:inset(0 50% 0 0);
+  transition:none;
+}
+.world-gray .world-scene{filter:grayscale(1) brightness(.85)}
+
+/* divider handle */
+.world-handle{
+  position:absolute;top:0;bottom:0;
+  width:4px;background:#fff;left:50%;
+  z-index:20;
+  transition:none;
+}
+.world-handle-btn{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:44px;height:44px;border-radius:50%;
+  background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:900;color:var(--dark);
+  cursor:ew-resize;
+}
+
+.world-label{
+  position:absolute;top:16px;z-index:25;
+  background:rgba(0,0,0,.55);color:#fff;
+  font-size:.8rem;font-weight:800;
+  padding:7px 16px;border-radius:20px;
+  backdrop-filter:blur(6px);
+}
+.world-label.left{left:16px}
+.world-label.right{right:16px}
+
+.world-tip{
+  text-align:center;margin-top:1.5rem;
+  font-size:.95rem;font-weight:700;color:#888;
+}
+
+/* ── CATEGORIES ── */
+.categories{padding:80px 5%;background:var(--bg)}
+
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1.5rem;max-width:1200px;margin:0 auto;
+}
+
+.cat-card{
+  background:#fff;border-radius:26px;
+  padding:2.25rem 1.5rem;text-align:center;
+  cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.07);
+  transition:all .35s var(--ease-bounce);
+}
+.cat-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 22px 55px rgba(0,0,0,.14)}
+
+.cat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px}
+.cat-card.pink::before{background:var(--pink)}
+.cat-card.green::before{background:var(--green)}
+.cat-card.purple::before{background:var(--purple)}
+.cat-card.orange::before{background:var(--orange)}
+.cat-card.blue::before{background:var(--blue)}
+
+.cat-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0),rgba(255,255,255,.5));
+  opacity:0;transition:opacity .3s;
+}
+.cat-card:hover::after{opacity:1}
+
+.cat-icon{font-size:3.5rem;display:block;margin-bottom:1rem;transition:transform .3s var(--ease-bounce)}
+.cat-card:hover .cat-icon{transform:scale(1.2) rotate(-5deg)}
+.cat-name{font-family:'Fredoka One',cursive;font-size:1.25rem;margin-bottom:.35rem}
+.cat-count{font-size:.78rem;color:#aaa;font-weight:700;margin-bottom:1rem}
+
+.sub-tags{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center}
+.sub-tag{font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:12px}
+
+/* ── FEATURED PRODUCTS ── */
+.products{padding:80px 5%;background:#fff}
+
+.prod-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:2rem;max-width:1200px;margin:0 auto;
+}
+
+.prod-card{
+  background:#fff;border-radius:26px;overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+  transition:all .35s var(--ease-bounce);cursor:pointer;
+}
+.prod-card:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(0,0,0,.14)}
+
+.prod-img{
+  height:220px;display:flex;align-items:center;justify-content:center;
+  font-size:5.5rem;position:relative;
+  transition:transform .3s var(--ease-bounce);
+}
+.prod-card:hover .prod-img{transform:scale(1.05)}
+
+.prod-badge{
+  position:absolute;top:14px;right:14px;
+  background:var(--red);color:#fff;
+  font-size:.67rem;font-weight:900;
+  padding:5px 12px;border-radius:12px;text-transform:uppercase;letter-spacing:.8px;
+}
+
+.prod-body{padding:1.25rem}
+.prod-name{font-family:'Fredoka One',cursive;font-size:1.15rem;margin-bottom:.4rem}
+.prod-meta{display:flex;align-items:center;gap:.65rem;margin-bottom:.75rem}
+.prod-age{font-size:.75rem;font-weight:800;color:#aaa;background:#f5f5f5;padding:3px 10px;border-radius:10px}
+.prod-stars{color:var(--yellow);font-size:.82rem;letter-spacing:1px}
+.prod-footer{display:flex;justify-content:space-between;align-items:center}
+.prod-price{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--red)}
+
+.add-btn{
+  background:linear-gradient(135deg,var(--green),#4CAF50);
+  color:#fff;border:none;padding:9px 20px;border-radius:20px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;
+  cursor:pointer;transition:all .25s var(--ease-bounce);
+}
+.add-btn:hover{transform:scale(1.1)}
+.add-btn.added{background:linear-gradient(135deg,var(--purple),var(--blue))}
+
+/* ── COLOR LEARNING ── */
+.learn{
+  padding:80px 5%;
+  background:linear-gradient(135deg,#FFF9E6 0%,#E8F4FF 100%);
+}
+
+.color-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:1.4rem;max-width:1100px;margin:0 auto 3.5rem;
+}
+
+.cc{
+  border-radius:26px;padding:2rem 1.5rem;
+  text-align:center;color:#fff;cursor:pointer;
+  transition:all .35s var(--ease-bounce);
+  box-shadow:0 8px 26px rgba(0,0,0,.15);
+  position:relative;overflow:hidden;
+}
+.cc::before{
+  content:'';position:absolute;
+  top:-50%;right:-50%;width:100%;height:100%;
+  background:rgba(255,255,255,.15);
+  border-radius:50%;
+  transition:all .3s;
+}
+.cc:hover{transform:translateY(-10px) rotate(-2deg);box-shadow:0 22px 55px rgba(0,0,0,.22)}
+.cc:hover::before{top:-30%;right:-30%;width:120%;height:120%}
+
+.cc-emoji{font-size:3rem;margin-bottom:.65rem;display:block;transition:transform .3s var(--ease-bounce)}
+.cc:hover .cc-emoji{transform:scale(1.25) rotate(5deg)}
+.cc-name{font-family:'Fredoka One',cursive;font-size:1.7rem}
+.cc-meaning{font-size:.82rem;font-weight:800;opacity:.92;margin-top:.2rem}
+.cc-desc{font-size:.78rem;margin-top:.65rem;opacity:.85;line-height:1.5}
+
+.color-facts{
+  background:#fff;border-radius:28px;padding:2.5rem;
+  max-width:850px;margin:0 auto;
+  box-shadow:0 8px 32px rgba(0,0,0,.07);
+}
+.color-facts h3{font-family:'Fredoka One',cursive;font-size:1.5rem;text-align:center;margin-bottom:1.5rem;color:var(--dark)}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.5rem}
+.fact-item{text-align:center;padding:1rem}
+.fact-icon{font-size:2.5rem;margin-bottom:.5rem}
+.fact-title{font-weight:900;font-size:.9rem;margin-bottom:.3rem;color:var(--dark)}
+.fact-text{font-size:.8rem;color:#888;font-weight:600;line-height:1.5}
+
+/* ── COLOR MIXER ── */
+.mixer{
+  padding:80px 5%;
+  background:linear-gradient(135deg,#1A1240 0%,#2D1B69 50%,#1a1240 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+
+.mixer-stars{position:absolute;inset:0;pointer-events:none}
+
+.mixer-area{max-width:780px;margin:0 auto;position:relative;z-index:5}
+
+.mixer-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2rem,5vw,3rem);
+  text-align:center;margin-bottom:.5rem;color:#fff;
+}
+.mixer-sub{text-align:center;opacity:.65;font-weight:700;font-size:1rem;margin-bottom:3rem}
+
+.mixer-blobs{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+
+.blob{
+  width:100px;height:100px;border-radius:50%;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:900;color:#fff;
+  transition:all .35s var(--ease-bounce);
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+  user-select:none;position:relative;
+}
+.blob:hover{transform:scale(1.18)}
+.blob.selected{
+  transform:scale(1.22);
+  box-shadow:0 0 0 5px #fff,0 10px 42px rgba(0,0,0,.45);
+}
+.blob::after{
+  content:attr(data-name);
+  position:absolute;bottom:-26px;left:50%;
+  transform:translateX(-50%);
+  font-size:.72rem;font-weight:800;
+  white-space:nowrap;color:rgba(255,255,255,.75);
+}
+
+.mixer-result-area{text-align:center;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:.5rem}
+
+.result-bowl{
+  width:148px;height:148px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;
+  box-shadow:0 12px 44px rgba(0,0,0,.4);
+  transition:all .6s var(--ease-bounce);
+  background:rgba(255,255,255,.1);
+  border:3px dashed rgba(255,255,255,.3);
+  margin-bottom:1rem;
+}
+.result-bowl.filled{border:none}
+
+.result-name{
+  font-family:'Fredoka One',cursive;font-size:2.2rem;
+  transition:all .4s var(--ease-bounce);
+  opacity:0;transform:scale(.7);
+}
+.result-name.show{opacity:1;transform:scale(1)}
+
+.result-msg{opacity:.6;font-size:.9rem;font-weight:700;margin-top:.4rem}
+
+.mixer-reset{
+  margin-top:1.5rem;
+  background:rgba(255,255,255,.14);color:#fff;
+  border:2px solid rgba(255,255,255,.3);
+  padding:10px 26px;border-radius:22px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;
+  cursor:pointer;transition:all .25s;display:none;
+}
+.mixer-reset:hover{background:rgba(255,255,255,.24)}
+
+/* confetti */
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(120px) rotate(720deg);opacity:0}
+}
+.confetti{
+  position:absolute;width:9px;height:9px;border-radius:2px;
+  animation:confettiFall .9s ease-out forwards;pointer-events:none;
+}
+
+/* ── RESOURCES ── */
+.resources{
+  padding:80px 5%;
+  background:linear-gradient(135deg,#E8F4FF,#FFF9E6);
+}
+
+.res-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:1.4rem;max-width:1100px;margin:0 auto;
+}
+
+.res-card{
+  background:#fff;border-radius:24px;
+  padding:1.75rem;display:flex;align-items:flex-start;gap:1.15rem;
+  box-shadow:0 4px 20px rgba(0,0,0,.07);
+  transition:all .3s var(--ease-bounce);cursor:pointer;
+}
+.res-card:hover{transform:translateY(-6px);box-shadow:0 16px 44px rgba(0,0,0,.12)}
+
+.res-icon{
+  width:58px;height:58px;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.75rem;flex-shrink:0;
+}
+.res-info .res-title{font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:.3rem;color:var(--dark)}
+.res-info .res-desc{font-size:.82rem;color:#999;font-weight:600;line-height:1.5;margin-bottom:.55rem}
+.res-badge{
+  display:inline-block;background:var(--green);color:#fff;
+  font-size:.67rem;font-weight:900;padding:4px 12px;border-radius:12px;
+  text-transform:uppercase;letter-spacing:.8px;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:80px 5%;background:var(--bg)}
+
+.test-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:1.5rem;max-width:1050px;margin:0 auto;
+}
+
+.test-card{
+  background:#fff;border-radius:24px;padding:2rem;
+  box-shadow:0 4px 22px rgba(0,0,0,.07);
+  position:relative;transition:all .3s var(--ease-bounce);
+}
+.test-card:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(0,0,0,.12)}
+
+.test-card::before{
+  content:'"';position:absolute;top:.8rem;left:1.25rem;
+  font-size:4.5rem;line-height:1;font-family:'Fredoka One',cursive;
+  opacity:.08;color:var(--purple);pointer-events:none;
+}
+
+.test-text{font-size:.9rem;line-height:1.75;color:#666;font-weight:600;margin-bottom:1.25rem}
+.test-author{display:flex;align-items:center;gap:.75rem}
+.test-avatar{width:44px;height:44px;border-radius:50%;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
+.test-name{font-weight:900;font-size:.9rem;color:var(--dark)}
+.test-role{font-size:.75rem;color:#bbb;font-weight:600}
+
+/* ── STARS CLUB ── */
+.stars-club{
+  padding:90px 5%;
+  background:linear-gradient(135deg,var(--pink) 0%,var(--purple) 50%,var(--blue) 100%);
+  color:#fff;text-align:center;position:relative;overflow:hidden;
+}
+
+.stars-club .s-title{color:#fff}
+.stars-club .s-sub{color:rgba(255,255,255,.82)}
+
+.benefits-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
+  gap:1.25rem;max-width:960px;margin:0 auto 2.5rem;
+}
+
+.benefit{
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(12px);
+  border:2px solid rgba(255,255,255,.28);
+  border-radius:22px;padding:1.75rem 1.5rem;
+  transition:all .3s var(--ease-bounce);cursor:default;
+}
+.benefit:hover{background:rgba(255,255,255,.28);transform:translateY(-6px)}
+.benefit-icon{font-size:2.5rem;margin-bottom:.7rem}
+.benefit-name{font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:.4rem}
+.benefit-desc{font-size:.8rem;opacity:.85;font-weight:600;line-height:1.45}
+
+.star-levels{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(12px);
+  border:2px solid rgba(255,255,255,.25);
+  border-radius:24px;padding:2rem;
+  max-width:680px;margin:0 auto 2.5rem;
+}
+.star-levels h3{font-family:'Fredoka One',cursive;font-size:1.35rem;margin-bottom:1.25rem}
+.level{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.level:last-child{border-bottom:none}
+.level-star{font-size:1.35rem;flex-shrink:0}
+.level-info{}
+.level-name{font-weight:900;font-size:.88rem}
+.level-desc{font-size:.78rem;opacity:.72;font-weight:600;margin-top:.15rem}
+
+.join-btn{
+  background:#fff;color:var(--dark);border:none;
+  padding:18px 50px;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:1.15rem;font-weight:900;
+  cursor:pointer;
+  box-shadow:0 12px 36px rgba(0,0,0,.2);
+  transition:all .3s var(--ease-bounce);
+}
+.join-btn:hover{transform:scale(1.06) translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+
+/* ── NEWSLETTER ── */
+.newsletter{
+  padding:70px 5%;
+  background:linear-gradient(135deg,#FFE8F5,#E8F4FF);
+  text-align:center;
+}
+.newsletter-inner{max-width:580px;margin:0 auto}
+.newsletter h2{font-family:'Fredoka One',cursive;font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:.65rem;color:var(--dark)}
+.newsletter p{color:#888;font-weight:700;font-size:.95rem;margin-bottom:1.5rem}
+
+.nl-form{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.nl-input{
+  padding:14px 24px;border:2.5px solid #ddc8ff;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;
+  outline:none;flex:1;min-width:240px;max-width:360px;
+  transition:border-color .2s;background:#fff;
+}
+.nl-input:focus{border-color:var(--purple)}
+.nl-btn{
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;border:none;padding:14px 30px;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:.95rem;
+  cursor:pointer;transition:all .3s var(--ease-bounce);white-space:nowrap;
+  box-shadow:0 6px 20px rgba(199,125,255,.4);
+}
+.nl-btn:hover{transform:scale(1.06) translateY(-2px)}
+
+/* ── FOOTER ── */
+.footer{background:var(--dark);color:#fff;padding:64px 5% 32px}
+
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-logo{
+  font-family:'Fredoka One',cursive;font-size:2rem;
+  background:linear-gradient(135deg,var(--red),var(--orange),var(--yellow));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:1rem;
+}
+.footer-tag{font-size:.9rem;opacity:.5;line-height:1.7;font-weight:600;max-width:280px}
+
+.footer-col-title{font-family:'Fredoka One',cursive;font-size:.95rem;margin-bottom:1.15rem;opacity:.9}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.88rem;font-weight:600;transition:color .2s}
+.footer-links a:hover{color:var(--yellow)}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;font-size:.82rem;opacity:.4;font-weight:700;
+}
+
+/* ── BACK TO TOP ── */
+.back-top{
+  position:fixed;bottom:2rem;right:2rem;z-index:900;
+  width:50px;height:50px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;border:none;font-size:1.3rem;cursor:pointer;
+  box-shadow:0 6px 24px rgba(199,125,255,.5);
+  transition:all .3s var(--ease-bounce);
+  opacity:0;transform:translateY(20px) scale(.8);
+  pointer-events:none;
+}
+.back-top.show{opacity:1;transform:translateY(0) scale(1);pointer-events:all}
+.back-top:hover{transform:scale(1.15) translateY(-3px)}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:6rem;right:2rem;z-index:910;
+  background:linear-gradient(135deg,var(--green),#4CAF50);
+  color:#fff;padding:14px 22px;border-radius:20px;
+  font-weight:800;font-size:.9rem;
+  box-shadow:0 8px 30px rgba(107,203,119,.5);
+  transform:translateY(30px);opacity:0;transition:all .35s var(--ease-bounce);
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── ANIMATIONS ── */
+@keyframes bounceIn{
+  0%{opacity:0;transform:scale(.5) translateY(20px)}
+  60%{transform:scale(1.08) translateY(-4px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.4;transform:scale(.75)}
+}
+
+@keyframes popIn{
+  0%{transform:scale(0) rotate(-10deg);opacity:0}
+  60%{transform:scale(1.12) rotate(3deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:680px){
+  .nav-links,.nav-cart{display:none}
+  .hamburger{display:flex}
+  .footer-grid{grid-template-columns:1fr}
+  .world-frame{height:280px}
+  .world-scene{font-size:2rem;gap:.5rem}
+  .stats{gap:1.5rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════ NAV ══════════════════════════ -->
+<nav class="nav" id="main-nav">
+  <div class="nav-logo" onclick="scrollToTop()">🎨 ColorSpark</div>
+  <ul class="nav-links">
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#learn">Learn Colors</a></li>
+    <li><a href="#mixer">Mix Lab</a></li>
+    <li><a href="#resources">Free Stuff</a></li>
+    <li><a href="#stars">Rewards</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cart" onclick="cartClick()">
+      🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+    </button>
+    <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#categories" onclick="closeMenu()">🛍️ Shop Books</a>
+  <a href="#learn" onclick="closeMenu()">🌈 Learn Colors</a>
+  <a href="#mixer" onclick="closeMenu()">🧪 Color Mix Lab</a>
+  <a href="#resources" onclick="closeMenu()">🎁 Free Resources</a>
+  <a href="#stars" onclick="closeMenu()">⭐ Rewards Club</a>
+</div>
+
+<!-- ══════════════════════════ HERO ══════════════════════════ -->
+<section class="hero" id="home">
+  <!-- Background orbs -->
+  <div class="hero-orbs">
+    <div class="orb" style="width:500px;height:500px;background:var(--yellow);top:-150px;left:-150px;animation-duration:10s;"></div>
+    <div class="orb" style="width:400px;height:400px;background:var(--pink);bottom:-80px;right:-80px;animation-duration:13s;animation-delay:2s;"></div>
+    <div class="orb" style="width:280px;height:280px;background:var(--blue);top:40%;left:60%;animation-duration:8s;animation-delay:1s;"></div>
+    <div class="orb" style="width:220px;height:220px;background:var(--green);bottom:20%;left:5%;animation-duration:12s;animation-delay:3s;"></div>
+  </div>
+
+  <!-- Floating emojis -->
+  <span class="floater" style="font-size:3.5rem;top:12%;left:4%;animation:drift 6s ease-in-out infinite;animation-delay:0s;">🖍️</span>
+  <span class="floater" style="font-size:2.8rem;top:18%;right:6%;animation:driftB 5s ease-in-out infinite;animation-delay:.5s;">⭐</span>
+  <span class="floater" style="font-size:3rem;top:60%;left:2%;animation:drift 7.5s ease-in-out infinite;animation-delay:1s;">🎨</span>
+  <span class="floater" style="font-size:2.2rem;top:72%;right:4%;animation:driftB 8s ease-in-out infinite;animation-delay:1.5s;">✏️</span>
+  <span class="floater" style="font-size:1.8rem;top:8%;left:28%;animation:drift 4.5s ease-in-out infinite;animation-delay:.3s;">✨</span>
+  <span class="floater" style="font-size:2.5rem;top:88%;left:18%;animation:drift 6.5s ease-in-out infinite;animation-delay:2s;">🌈</span>
+  <span class="floater" style="font-size:2.2rem;top:82%;right:18%;animation:driftB 5.5s ease-in-out infinite;animation-delay:.8s;">🦋</span>
+  <span class="floater" style="font-size:2rem;top:32%;left:8%;animation:drift 7s ease-in-out infinite;animation-delay:.2s;">☁️</span>
+  <span class="floater" style="font-size:2rem;top:45%;right:9%;animation:driftB 6s ease-in-out infinite;animation-delay:1.2s;">💫</span>
+  <span class="floater" style="font-size:3rem;top:78%;left:42%;animation:drift 5.5s ease-in-out infinite;animation-delay:1.8s;">🖌️</span>
+  <span class="floater" style="font-size:1.6rem;top:22%;right:24%;animation:driftB 4s ease-in-out infinite;animation-delay:.6s;">💛</span>
+  <span class="floater" style="font-size:2rem;top:50%;left:85%;animation:drift 8s ease-in-out infinite;animation-delay:2.5s;">🌟</span>
+  <span class="floater" style="font-size:2.5rem;top:15%;left:55%;animation:driftB 7s ease-in-out infinite;animation-delay:1.3s;">🎀</span>
+  <span class="floater" style="font-size:1.8rem;top:92%;right:35%;animation:drift 5s ease-in-out infinite;animation-delay:.9s;">🎈</span>
+
+  <!-- Main content -->
+  <div class="hero-content">
+    <div class="hero-pill">✨ 200+ Magical Coloring Books</div>
+    <h1 class="hero-title">Color Your<br>World! 🌈</h1>
+    <p class="hero-sub">Where imagination runs wild and creativity has no limits.<br>Discover magical worlds through the power of color!</p>
+    <div class="hero-btns">
+      <a href="#categories" class="btn-primary">🛍️ Shop Coloring Books</a>
+      <a href="#learn" class="btn-secondary">🎨 Explore &amp; Learn</a>
+    </div>
+  </div>
+</section>
+
+<!-- Wave down -->
+<div class="wave-wrap" style="background:var(--bg);margin-top:-2px">
+  <svg viewBox="0 0 1440 70" fill="#fff" preserveAspectRatio="none">
+    <path d="M0,40 C360,90 1080,-10 1440,40 L1440,0 L0,0 Z"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════ STATS ══════════════════════════ -->
+<div class="stats" id="stats">
+  <div class="stat-item reveal">
+    <div class="stat-num" data-target="200">0+</div>
+    <div class="stat-label">Coloring Books</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num" data-target="50000">0+</div>
+    <div class="stat-label">Happy Kids</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num" data-target="5000">0+</div>
+    <div class="stat-label">Pages to Color</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Average Rating</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ COLOR WORLD ══════════════════════════ -->
+<section class="color-world" id="colorworld">
+  <h2 class="s-title reveal">🌍 A World Without Color vs A World Full of Color 🎨</h2>
+  <p class="s-sub reveal">Drag the handle left and right to see imagination bring color to life!</p>
+
+  <div class="world-frame reveal" id="world-frame">
+    <!-- Colorful world (back) -->
+    <div class="world-color">
+      <div class="world-scene">
+        <span title="Colorful Tree">🌳</span>
+        <span title="Bright House">🏡</span>
+        <span title="Pink Blossom">🌸</span>
+        <span title="Blue Butterfly">🦋</span>
+        <span title="Shining Sun">☀️</span>
+        <span title="Rainbow">🌈</span>
+        <span title="Happy Bird">🐦</span>
+        <span title="Red Flower">🌺</span>
+      </div>
+    </div>
+    <!-- Gray world (front, clipped) -->
+    <div class="world-gray" id="world-gray">
+      <div class="world-scene">
+        <span>🌳</span><span>🏡</span><span>🌸</span><span>🦋</span>
+        <span>☀️</span><span>🌈</span><span>🐦</span><span>🌺</span>
+      </div>
+    </div>
+    <!-- Divider handle -->
+    <div class="world-handle" id="world-handle">
+      <div class="world-handle-btn">↔</div>
+    </div>
+    <!-- Labels -->
+    <div class="world-label left">⬜ Without Color</div>
+    <div class="world-label right">🌈 With Color!</div>
+  </div>
+  <p class="world-tip reveal">Color transforms a dull world into a magical, joyful place full of life! 💛</p>
+</section>
+
+<div class="wave-wrap" style="background:#fff">
+  <svg viewBox="0 0 1440 70" fill="#f5f0ff" preserveAspectRatio="none">
+    <path d="M0,30 C480,80 960,-20 1440,30 L1440,70 L0,70 Z"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════ CATEGORIES ══════════════════════════ -->
+<section class="section categories" id="categories" style="padding-top:60px">
+  <h2 class="s-title rainbow reveal">Shop by Category</h2>
+  <p class="s-sub reveal">Find the perfect coloring adventure for every child! 🎉</p>
+
+  <div class="cat-grid">
+
+    <div class="cat-card pink reveal">
+      <span class="cat-icon">🌸</span>
+      <div class="cat-name" style="color:var(--pink)">Seasonal Books</div>
+      <div class="cat-count">4 Collections</div>
+      <div class="sub-tags">
+        <span class="sub-tag" style="background:#FFE0EB;color:var(--pink)">🌸 Spring</span>
+        <span class="sub-tag" style="background:#FFF4D0;color:var(--orange)">☀️ Summer</span>
+        <span class="sub-tag" style="background:#FFE8D5;color:#e06020">🍂 Autumn</span>
+        <span class="sub-tag" style="background:#E0EEFF;color:#5580dd">❄️ Winter</span>
+      </div>
+    </div>
+
+    <div class="cat-card green reveal reveal-delay-1">
+      <span class="cat-icon">🦕</span>
+      <div class="cat-name" style="color:var(--green)">Evergreen Books</div>
+      <div class="cat-count">6 Collections</div>
+      <div class="sub-tags">
+        <span class="sub-tag" style="background:#E0FFE5;color:#2a9e3f">🐘 Animals</span>
+        <span class="sub-tag" style="background:#E0FFE5;color:#2a9e3f">🦕 Dinos</span>
+        <span class="sub-tag" style="background:#E0FFE5;color:#2a9e3f">🚀 Space</span>
+        <span class="sub-tag" style="background:#E0FFE5;color:#2a9e3f">🧚 Fantasy</span>
+      </div>
+    </div>
+
+    <div class="cat-card purple reveal reveal-delay-2">
+      <span class="cat-icon">🧚</span>
+      <div class="cat-name" style="color:var(--purple)">Character Books</div>
+      <div class="cat-count">6 Collections</div>
+      <div class="sub-tags">
+        <span class="sub-tag" style="background:#F0E0FF;color:#9020c8">👹 Monsters</span>
+        <span class="sub-tag" style="background:#F0E0FF;color:#9020c8">🧚 Fairies</span>
+        <span class="sub-tag" style="background:#F0E0FF;color:#9020c8">👑 Princess</span>
+        <span class="sub-tag" style="background:#F0E0FF;color:#9020c8">🦁 Jungle</span>
+      </div>
+    </div>
+
+    <div class="cat-card orange reveal reveal-delay-3">
+      <span class="cat-icon">🎄</span>
+      <div class="cat-name" style="color:var(--orange)">Holiday Books</div>
+      <div class="cat-count">6 Collections</div>
+      <div class="sub-tags">
+        <span class="sub-tag" style="background:#FFF0E0;color:#cc5500">🎄 Christmas</span>
+        <span class="sub-tag" style="background:#FFF0E0;color:#cc5500">🎃 Halloween</span>
+        <span class="sub-tag" style="background:#FFF0E0;color:#cc5500">🐰 Easter</span>
+        <span class="sub-tag" style="background:#FFF0E0;color:#cc5500">💝 Valentine</span>
+      </div>
+    </div>
+
+    <div class="cat-card blue reveal reveal-delay-4">
+      <span class="cat-icon">📚</span>
+      <div class="cat-name" style="color:var(--blue)">Learning Books</div>
+      <div class="cat-count">6 Collections</div>
+      <div class="sub-tags">
+        <span class="sub-tag" style="background:#E0F4FF;color:#1a7eaa">🔤 Alphabet</span>
+        <span class="sub-tag" style="background:#E0F4FF;color:#1a7eaa">🔢 Numbers</span>
+        <span class="sub-tag" style="background:#E0F4FF;color:#1a7eaa">🔬 Science</span>
+        <span class="sub-tag" style="background:#E0F4FF;color:#1a7eaa">🌍 Geography</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ FEATURED PRODUCTS ══════════════════════════ -->
+<section class="section products" id="products" style="padding-top:60px">
+  <h2 class="s-title reveal">⭐ Featured Coloring Books</h2>
+  <p class="s-sub reveal">Our most-loved books, chosen just for you!</p>
+
+  <div class="prod-grid">
+
+    <div class="prod-card reveal">
+      <div class="prod-img" style="background:linear-gradient(135deg,#FFE0EB,#FFF5E0)">
+        🦕<span class="prod-badge">Bestseller</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">Dino Discovery World</div>
+        <div class="prod-meta"><span class="prod-age">Ages 4–8</span><span class="prod-stars">★★★★★</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">$12.99</div>
+          <button class="add-btn" onclick="addToCart(this)">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal reveal-delay-1">
+      <div class="prod-img" style="background:linear-gradient(135deg,#E0F4FF,#F0E0FF)">
+        🚀<span class="prod-badge" style="background:var(--purple)">New!</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">Space Adventures Vol. 2</div>
+        <div class="prod-meta"><span class="prod-age">Ages 5–10</span><span class="prod-stars">★★★★★</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">$14.99</div>
+          <button class="add-btn" onclick="addToCart(this)">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal reveal-delay-2">
+      <div class="prod-img" style="background:linear-gradient(135deg,#F0FFE5,#FFFFE0)">
+        🧚<span class="prod-badge" style="background:var(--green)">Popular</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">Magical Fairy Garden</div>
+        <div class="prod-meta"><span class="prod-age">Ages 3–7</span><span class="prod-stars">★★★★★</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">$11.99</div>
+          <button class="add-btn" onclick="addToCart(this)">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal reveal-delay-3">
+      <div class="prod-img" style="background:linear-gradient(135deg,#FFEEE0,#FFE0FF)">
+        🎃<span class="prod-badge" style="background:var(--orange)">Seasonal</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">Spooky Halloween Fun</div>
+        <div class="prod-meta"><span class="prod-age">Ages 4–9</span><span class="prod-stars">★★★★☆</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">$10.99</div>
+          <button class="add-btn" onclick="addToCart(this)">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ COLOR LEARNING ══════════════════════════ -->
+<section class="section learn" id="learn">
+  <h2 class="s-title reveal">🌈 Color Discovery Center</h2>
+  <p class="s-sub reveal">Learn what each color means and how it makes you feel!</p>
+
+  <div class="color-cards">
+
+    <div class="cc reveal" style="background:linear-gradient(135deg,#FF6B6B,#FF3B3B)">
+      <span class="cc-emoji">❤️</span>
+      <div class="cc-name">Red</div>
+      <div class="cc-meaning">= Energy &amp; Excitement</div>
+      <div class="cc-desc">Red makes your heart beat faster! It's the color of love, courage, and adventure.</div>
+    </div>
+
+    <div class="cc reveal reveal-delay-1" style="background:linear-gradient(135deg,#45B7D1,#2196F3)">
+      <span class="cc-emoji">💙</span>
+      <div class="cc-name">Blue</div>
+      <div class="cc-meaning">= Calm &amp; Trust</div>
+      <div class="cc-desc">Blue is as peaceful as the sky and ocean. It helps you feel relaxed and focused.</div>
+    </div>
+
+    <div class="cc reveal reveal-delay-2" style="background:linear-gradient(135deg,#6BCB77,#4CAF50)">
+      <span class="cc-emoji">💚</span>
+      <div class="cc-name">Green</div>
+      <div class="cc-meaning">= Nature &amp; Growth</div>
+      <div class="cc-desc">Green is the color of trees and growing things. It makes us feel refreshed and alive!</div>
+    </div>
+
+    <div class="cc reveal reveal-delay-3" style="background:linear-gradient(135deg,#FFD93D,#FFA000)">
+      <span class="cc-emoji">💛</span>
+      <div class="cc-name">Yellow</div>
+      <div class="cc-meaning">= Happiness &amp; Joy</div>
+      <div class="cc-desc">Yellow is bright as sunshine! It brings smiles, warmth, and positive energy every day.</div>
+    </div>
+
+    <div class="cc reveal reveal-delay-4" style="background:linear-gradient(135deg,#C77DFF,#9C27B0)">
+      <span class="cc-emoji">💜</span>
+      <div class="cc-name">Purple</div>
+      <div class="cc-meaning">= Imagination</div>
+      <div class="cc-desc">Purple is magical and mysterious! It sparks creativity and makes anything feel possible.</div>
+    </div>
+
+    <div class="cc reveal" style="background:linear-gradient(135deg,#FF8FAB,#E91E8C)">
+      <span class="cc-emoji">🩷</span>
+      <div class="cc-name">Pink</div>
+      <div class="cc-meaning">= Kindness &amp; Love</div>
+      <div class="cc-desc">Pink is warm like a hug. It reminds us to be gentle, kind, and caring to everyone.</div>
+    </div>
+
+  </div>
+
+  <!-- Did you know panel -->
+  <div class="color-facts reveal">
+    <h3>🧠 Did You Know?</h3>
+    <div class="facts-grid">
+      <div class="fact-item">
+        <div class="fact-icon">🎨</div>
+        <div class="fact-title">Colors Help Learning</div>
+        <div class="fact-text">Studies show coloring develops fine motor skills, hand-eye coordination, and creativity in children!</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">🧘</div>
+        <div class="fact-title">Coloring Reduces Stress</div>
+        <div class="fact-text">Coloring is like meditation — it calms the mind, improves focus, and reduces anxiety!</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">🌍</div>
+        <div class="fact-title">Colors Around the World</div>
+        <div class="fact-text">Different cultures associate colors with unique meanings, traditions, and celebrations!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ COLOR MIXER ══════════════════════════ -->
+<section class="mixer" id="mixer">
+
+  <!-- Twinkling background stars -->
+  <div class="mixer-stars" id="mixer-stars"></div>
+
+  <div class="mixer-area">
+    <h2 class="mixer-title reveal">🧪 Color Mixing Lab</h2>
+    <p class="mixer-sub reveal">Click TWO primary colors below and discover what magical color they make!</p>
+
+    <div class="mixer-blobs reveal">
+      <div class="blob" data-color="red" data-name="Red"
+           style="background:linear-gradient(135deg,#FF6B6B,#FF2222)"
+           onclick="selectBlob(this)">🔴</div>
+      <div class="blob" data-color="blue" data-name="Blue"
+           style="background:linear-gradient(135deg,#45B7D1,#2196F3)"
+           onclick="selectBlob(this)">🔵</div>
+      <div class="blob" data-color="yellow" data-name="Yellow"
+           style="background:linear-gradient(135deg,#FFD93D,#FFA000)"
+           onclick="selectBlob(this)">🟡</div>
+    </div>
+
+    <div class="mixer-result-area">
+      <div class="result-bowl" id="result-bowl">❓</div>
+      <div class="result-name" id="result-name"></div>
+      <div class="result-msg" id="result-msg">Choose 2 colors above to mix them!</div>
+      <button class="mixer-reset" id="mixer-reset" onclick="resetMixer()">🔄 Mix Again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ RESOURCES ══════════════════════════ -->
+<section class="section resources" id="resources">
+  <h2 class="s-title reveal">🎁 Free Resources</h2>
+  <p class="s-sub reveal">Totally free downloads for kids, parents &amp; teachers!</p>
+
+  <div class="res-grid">
+
+    <div class="res-card reveal">
+      <div class="res-icon" style="background:#FFF0EB">🖼️</div>
+      <div class="res-info">
+        <div class="res-title">Free Printable Pages</div>
+        <div class="res-desc">50+ beautiful coloring pages ready to print and color right now!</div>
+        <span class="res-badge">Free Download</span>
+      </div>
+    </div>
+
+    <div class="res-card reveal reveal-delay-1">
+      <div class="res-icon" style="background:#F0FFF5">🎭</div>
+      <div class="res-info">
+        <div class="res-title">Activity Sheets</div>
+        <div class="res-desc">Fun activity sheets that teach math, letters, and shapes through coloring!</div>
+        <span class="res-badge">Free Download</span>
+      </div>
+    </div>
+
+    <div class="res-card reveal reveal-delay-2">
+      <div class="res-icon" style="background:#F0F5FF">👩‍👧</div>
+      <div class="res-info">
+        <div class="res-title">Parent Resources</div>
+        <div class="res-desc">Expert tips on how coloring supports your child's learning and development.</div>
+        <span class="res-badge" style="background:var(--blue)">Free Guide</span>
+      </div>
+    </div>
+
+    <div class="res-card reveal reveal-delay-3">
+      <div class="res-icon" style="background:#FFFAE0">👩‍🏫</div>
+      <div class="res-info">
+        <div class="res-title">Teacher Resources</div>
+        <div class="res-desc">Classroom activity guides and curriculum-aligned coloring worksheets.</div>
+        <span class="res-badge" style="background:var(--orange)">Free Pack</span>
+      </div>
+    </div>
+
+    <div class="res-card reveal">
+      <div class="res-icon" style="background:#FFF0FF">📖</div>
+      <div class="res-info">
+        <div class="res-title">Coloring Guides</div>
+        <div class="res-desc">Step-by-step guides to blending, shading, and basic color theory for kids.</div>
+        <span class="res-badge" style="background:var(--purple)">Free Guide</span>
+      </div>
+    </div>
+
+    <div class="res-card reveal reveal-delay-1">
+      <div class="res-icon" style="background:#F0FFFF">✨</div>
+      <div class="res-info">
+        <div class="res-title">Creative Starter Kit</div>
+        <div class="res-desc">A full kit with activities, inspirational tips, and a color wheel poster!</div>
+        <span class="res-badge" style="background:var(--pink)">Free Kit</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ TESTIMONIALS ══════════════════════════ -->
+<section class="section testimonials">
+  <h2 class="s-title reveal">💬 What Families Are Saying</h2>
+  <p class="s-sub reveal">Real reviews from our ColorSpark family!</p>
+
+  <div class="test-grid">
+
+    <div class="test-card reveal">
+      <p class="test-text">My daughter absolutely LOVES the Fairy Garden book. She spends hours coloring and then tells elaborate stories about each character. The quality is incredible and the designs are so thoughtful!</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:#FFE0EB">👩</div>
+        <div>
+          <div class="test-name">Sarah M.</div>
+          <div class="test-role">Parent of a 6-year-old · ★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card reveal reveal-delay-1">
+      <p class="test-text">As a teacher, I use ColorSpark books in my classroom every week. The learning coloring books are brilliant — my students absorb concepts so much faster when they're having fun coloring!</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:#E0F4FF">👨‍🏫</div>
+        <div>
+          <div class="test-name">Mr. James K.</div>
+          <div class="test-role">2nd Grade Teacher · ★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card reveal reveal-delay-2">
+      <p class="test-text">The Dino Discovery book kept my twins busy for our entire road trip! Gorgeous designs, great paper quality, and my boys loved learning real dinosaur facts as they colored each page!</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:#E0FFE5">👩</div>
+        <div>
+          <div class="test-name">Lisa T.</div>
+          <div class="test-role">Mom of 5-year-old twins · ★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ STARS CLUB ══════════════════════════ -->
+<section class="stars-club" id="stars">
+  <!-- Twinkling stars bg -->
+  <div id="stars-bg" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+
+  <div style="position:relative;z-index:5">
+    <h2 class="s-title reveal">⭐ Color Stars Club</h2>
+    <p class="s-sub reveal">Earn stars with every purchase and unlock amazing rewards — for free!</p>
+
+    <div class="benefits-grid">
+      <div class="benefit reveal">
+        <div class="benefit-icon">🛒</div>
+        <div class="benefit-name">Shop &amp; Earn</div>
+        <div class="benefit-desc">Earn 10 stars for every $1 you spend on any order!</div>
+      </div>
+      <div class="benefit reveal reveal-delay-1">
+        <div class="benefit-icon">🖼️</div>
+        <div class="benefit-name">Free Pages</div>
+        <div class="benefit-desc">Redeem 100 stars for exclusive free printable coloring pages!</div>
+      </div>
+      <div class="benefit reveal reveal-delay-2">
+        <div class="benefit-icon">📚</div>
+        <div class="benefit-name">Exclusive Books</div>
+        <div class="benefit-desc">Unlock member-only coloring books not available anywhere else!</div>
+      </div>
+      <div class="benefit reveal reveal-delay-3">
+        <div class="benefit-icon">🎂</div>
+        <div class="benefit-name">Birthday Bonus</div>
+        <div class="benefit-desc">Get 500 bonus stars on your child's birthday every year!</div>
+      </div>
+      <div class="benefit reveal reveal-delay-4">
+        <div class="benefit-icon">🏷️</div>
+        <div class="benefit-name">Big Discounts</div>
+        <div class="benefit-desc">Members enjoy up to 20% off all orders + free shipping!</div>
+      </div>
+    </div>
+
+    <!-- Levels -->
+    <div class="star-levels reveal">
+      <h3>Your Star Journey 🌟</h3>
+      <div class="level">
+        <div class="level-star">⭐</div>
+        <div class="level-info">
+          <div class="level-name">Crayon Kid (0 – 500 stars)</div>
+          <div class="level-desc">Welcome gift + 5% off every order</div>
+        </div>
+      </div>
+      <div class="level">
+        <div class="level-star">⭐⭐</div>
+        <div class="level-info">
+          <div class="level-name">Color Explorer (500 – 2,000 stars)</div>
+          <div class="level-desc">Monthly free coloring page + 10% off all orders</div>
+        </div>
+      </div>
+      <div class="level">
+        <div class="level-star">⭐⭐⭐</div>
+        <div class="level-info">
+          <div class="level-name">Rainbow Master (2,000+ stars)</div>
+          <div class="level-desc">Exclusive books + 20% off + free shipping forever!</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="join-btn reveal" onclick="joinClub()">✨ Join Color Stars Club — It's Free!</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════ NEWSLETTER ══════════════════════════ -->
+<section class="newsletter">
+  <div class="newsletter-inner reveal">
+    <h2>📬 Get Free Coloring Pages Weekly!</h2>
+    <p>Join 50,000+ families who get free coloring pages, creative tips, and exclusive deals every week!</p>
+    <div class="nl-form">
+      <input type="email" class="nl-input" id="nl-email" placeholder="Your email address...">
+      <button class="nl-btn" onclick="nlSubmit()">🎨 Get Free Pages!</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">🎨 ColorSpark</div>
+      <p class="footer-tag">Where imagination colors the world. Creating magical, educational, and joyful coloring experiences for children everywhere — one page at a time.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">Seasonal Books</a></li>
+        <li><a href="#">Evergreen Books</a></li>
+        <li><a href="#">Character Books</a></li>
+        <li><a href="#">Holiday Books</a></li>
+        <li><a href="#">Learning Books</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="#">Color Discovery</a></li>
+        <li><a href="#">Mix Lab</a></li>
+        <li><a href="#">Free Resources</a></li>
+        <li><a href="#">Parent Guide</a></li>
+        <li><a href="#">Teacher Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Color Stars Club</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ColorSpark. Made with 🌈 and lots of color!</span>
+    <span>Privacy Policy · Terms · Shipping Info</span>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="back-top" onclick="scrollToTop()">↑</button>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════ JAVASCRIPT ══════════════════════════ -->
+<script>
+/* ── CART ── */
+let cartTotal = 0;
+
+function addToCart(btn) {
+  cartTotal++;
+  document.getElementById('cart-count').textContent = cartTotal;
+  document.getElementById('cart-count').style.transform = 'scale(1.5)';
+  setTimeout(() => document.getElementById('cart-count').style.transform = '', 300);
+
+  const origText = btn.textContent;
+  btn.textContent = '✓ Added!';
+  btn.classList.add('added');
+  setTimeout(() => { btn.textContent = origText; btn.classList.remove('added'); }, 1600);
+
+  showToast('🎉 Added to your cart!');
+}
+
+function cartClick() {
+  showToast(cartTotal === 0 ? '🛒 Your cart is empty!' : `🛒 You have ${cartTotal} item${cartTotal > 1 ? 's' : ''} in your cart!`);
+}
+
+/* ── TOAST ── */
+function showToast(msg, duration = 2400) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), duration);
+}
+
+/* ── MOBILE MENU ── */
+function toggleMenu() {
+  const m = document.getElementById('mobile-nav');
+  m.classList.toggle('open');
+}
+function closeMenu() { document.getElementById('mobile-nav').classList.remove('open'); }
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── NAV SCROLL EFFECT ── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('main-nav');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('back-top').classList.toggle('show', window.scrollY > 600);
+});
+
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* ── COLOR WORLD SLIDER ── */
+(function initSlider() {
+  const frame = document.getElementById('world-frame');
+  const gray  = document.getElementById('world-gray');
+  const handle = document.getElementById('world-handle');
+  if (!frame || !gray || !handle) return;
+
+  let dragging = false;
+
+  function setSlider(x) {
+    const rect = frame.getBoundingClientRect();
+    let pct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+    gray.style.clipPath = `inset(0 ${(1 - pct) * 100}% 0 0)`;
+    handle.style.left = (pct * 100) + '%';
+  }
+
+  // Set initial position
+  gray.style.clipPath = 'inset(0 50% 0 0)';
+  handle.style.left = '50%';
+
+  handle.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+  frame.addEventListener('mousedown', e => { dragging = true; setSlider(e.clientX); });
+  window.addEventListener('mousemove', e => { if (dragging) setSlider(e.clientX); });
+  window.addEventListener('mouseup', () => dragging = false);
+
+  // Touch
+  handle.addEventListener('touchstart', e => { dragging = true; e.preventDefault(); }, { passive: false });
+  frame.addEventListener('touchstart', e => { dragging = true; setSlider(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchmove', e => { if (dragging) setSlider(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchend', () => dragging = false);
+})();
+
+/* ── COLOR MIXER ── */
+let selectedColors = [];
+const mixMap = {
+  'red-blue':    { grad: 'linear-gradient(135deg,#C77DFF,#9C27B0)', name: 'Purple! 💜', emoji: '🟣' },
+  'blue-red':    { grad: 'linear-gradient(135deg,#C77DFF,#9C27B0)', name: 'Purple! 💜', emoji: '🟣' },
+  'red-yellow':  { grad: 'linear-gradient(135deg,#FF9F43,#FF6B35)', name: 'Orange! 🧡', emoji: '🟠' },
+  'yellow-red':  { grad: 'linear-gradient(135deg,#FF9F43,#FF6B35)', name: 'Orange! 🧡', emoji: '🟠' },
+  'blue-yellow': { grad: 'linear-gradient(135deg,#6BCB77,#4CAF50)', name: 'Green! 💚',  emoji: '🟢' },
+  'yellow-blue': { grad: 'linear-gradient(135deg,#6BCB77,#4CAF50)', name: 'Green! 💚',  emoji: '🟢' },
+};
+
+function selectBlob(el) {
+  const c = el.getAttribute('data-color');
+  if (el.classList.contains('selected')) {
+    el.classList.remove('selected');
+    selectedColors = selectedColors.filter(x => x !== c);
+    return;
+  }
+  if (selectedColors.length >= 2) return;
+  selectedColors.push(c);
+  el.classList.add('selected');
+
+  if (selectedColors.length === 2) {
+    const key = selectedColors.join('-');
+    const res = mixMap[key];
+    if (res) setTimeout(() => revealResult(res), 320);
+  }
+}
+
+function revealResult(res) {
+  const bowl = document.getElementById('result-bowl');
+  const name = document.getElementById('result-name');
+  const msg  = document.getElementById('result-msg');
+  const rst  = document.getElementById('mixer-reset');
+
+  bowl.style.background = res.grad;
+  bowl.style.border = 'none';
+  bowl.classList.add('filled');
+  bowl.textContent = res.emoji;
+  bowl.style.animation = 'popIn .55s cubic-bezier(0.34,1.56,0.64,1)';
+  setTimeout(() => bowl.style.animation = '', 600);
+
+  name.textContent = res.name;
+  name.classList.add('show');
+
+  msg.textContent = '🎉 Amazing! You discovered a brand new color!';
+  rst.style.display = 'inline-block';
+
+  spawnConfetti();
+}
+
+function resetMixer() {
+  selectedColors = [];
+  document.querySelectorAll('.blob').forEach(b => b.classList.remove('selected'));
+  const bowl = document.getElementById('result-bowl');
+  bowl.style.background = 'rgba(255,255,255,.1)';
+  bowl.style.border = '3px dashed rgba(255,255,255,.3)';
+  bowl.classList.remove('filled');
+  bowl.textContent = '❓';
+  document.getElementById('result-name').classList.remove('show');
+  document.getElementById('result-msg').textContent = 'Choose 2 colors above to mix them!';
+  document.getElementById('mixer-reset').style.display = 'none';
+}
+
+function spawnConfetti() {
+  const mixer = document.querySelector('.mixer');
+  const colors = ['#FF6B6B','#FFD93D','#6BCB77','#45B7D1','#C77DFF','#FF8FAB','#FF9F43'];
+  for (let i = 0; i < 24; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.cssText = `
+      left:${30 + Math.random() * 40}%;
+      top:55%;
+      background:${colors[i % colors.length]};
+      animation:confettiFall ${.7 + Math.random() * .7}s ease-out ${Math.random() * .35}s forwards;
+      border-radius:${Math.random() > .5 ? '50%' : '2px'};
+    `;
+    mixer.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
+  }
+}
+
+/* ── TWINKLING STARS IN MIXER ── */
+(function buildStars() {
+  const cont = document.getElementById('mixer-stars');
+  if (!cont) return;
+  const starChars = ['★','✦','✧','✨','·','•'];
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('span');
+    s.textContent = starChars[Math.floor(Math.random() * starChars.length)];
+    s.style.cssText = `
+      position:absolute;
+      left:${Math.random() * 100}%;
+      top:${Math.random() * 100}%;
+      font-size:${.6 + Math.random() * 1.2}rem;
+      opacity:${.1 + Math.random() * .4};
+      animation:twinkle ${1.5 + Math.random() * 3}s ease-in-out ${Math.random() * 2}s infinite;
+      color:#fff;
+    `;
+    cont.appendChild(s);
+  }
+})();
+
+/* ── TWINKLING STARS IN STARS CLUB ── */
+(function buildClubStars() {
+  const cont = document.getElementById('stars-bg');
+  if (!cont) return;
+  const chars = ['⭐','✨','★','✦'];
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('span');
+    s.textContent = chars[Math.floor(Math.random() * chars.length)];
+    s.style.cssText = `
+      position:absolute;
+      left:${Math.random() * 100}%;
+      top:${Math.random() * 100}%;
+      font-size:${.8 + Math.random() * 1.6}rem;
+      animation:twinkle ${2 + Math.random() * 3}s ease-in-out ${Math.random() * 2}s infinite;
+    `;
+    cont.appendChild(s);
+  }
+})();
+
+/* ── JOIN CLUB ── */
+function joinClub() {
+  showToast('⭐ Welcome to the Color Stars Club! 🎉', 3000);
+}
+
+/* ── NEWSLETTER ── */
+function nlSubmit() {
+  const email = document.getElementById('nl-email').value.trim();
+  if (!email || !email.includes('@')) { showToast('😊 Please enter a valid email address!'); return; }
+  document.getElementById('nl-email').value = '';
+  showToast('🎨 You\'re in! Free coloring pages on their way! 🌈', 3500);
+}
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
